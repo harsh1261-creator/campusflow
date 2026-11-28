@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CampusFlow — your calm, clear space to plan study sessions, track tasks, and make progress." />
+  <meta name="theme-color" content="#101323" />
+  <title>CampusFlow — Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="CampusFlow home">
+        <span class="brand-mark">C</span>
+        <span>campus<span class="brand-light">flow</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">✓</span> My tasks <span class="nav-count" id="navTaskCount">0</span></a>
+        <a class="nav-link" href="#schedule"><span class="nav-icon">▦</span> Study plan</a>
+      </nav>
+
+      <div class="sidebar-label second-label">YOUR SPACE</div>
+      <div class="mini-card">
+        <div class="mini-card-icon">✦</div>
+        <strong>Small steps add up.</strong>
+        <p>Show up for your goals, one focused session at a time.</p>
+        <div class="mini-progress"><span></span></div>
+        <small>YOUR DAILY REMINDER</small>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="avatar">GS</div>
+        <div class="profile-copy"><strong>Guest Student</strong><span>Keep growing ✨</span></div>
+        <button class="icon-button subtle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right"><span class="today-chip"><span class="live-dot"></span> Your personal study space</span><div class="top-avatar">GS</div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow" id="todayLabel">YOUR DAY, YOUR PACE</div>
+          <h1>Make today <span>count.</span></h1>
+          <p class="welcome-sub">A little progress each day adds up to big results.</p>
+        </div>
+        <div class="date-card"><span class="date-icon">◷</span><div><strong id="dateText">Monday, 01 January</strong><small id="timeText">Let's make it a good one</small></div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Study statistics">
+        <article class="stat-card stat-purple"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon">✓</span></div><div class="stat-number" id="completedStat">0</div><div class="stat-foot"><span class="stat-accent">Nice work!</span> Keep the momentum going</div><div class="stat-decoration deco-check">✓</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon orange">◷</span></div><div class="stat-number" id="pendingStat">0</div><div class="stat-foot">One task at a time</div><div class="stat-decoration deco-ring"></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Focus sessions</span><span class="stat-icon blue">✳</span></div><div class="stat-number" id="sessionsStat">0</div><div class="stat-foot">Completed on this device</div><div class="stat-decoration deco-star">✳</div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel tasks-panel" id="tasks">
+          <div class="panel-heading"><div><div class="eyebrow">STAY ON TRACK</div><h2>Today's tasks</h2></div><span class="pill" id="taskProgressLabel">0% complete</span></div>
+          <div class="progress-track"><span id="taskProgressBar"></span></div>
+          <form class="add-task-form" id="taskForm">
+            <label class="sr-only" for="taskInput">Add a new task</label>
+            <input id="taskInput" type="text" maxlength="90" placeholder="What do you need to get done?" autocomplete="off" required />
+            <select id="taskPriority" aria-label="Task priority"><option value="Normal">Normal</option><option value="High">High priority</option><option value="Low">Low priority</option></select>
+            <button class="primary-button" type="submit"><span>＋</span> Add task</button>
+          </form>
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><strong>Your list is clear</strong><span>Add a task above and start building your day.</span></div>
+          <div class="task-panel-footer"><span><span class="tiny-dot"></span> Your tasks are saved on this device</span><button class="text-button" id="clearCompleted">Clear completed</button></div>
+        </section>
+
+        <section class="panel focus-panel">
+          <div class="panel-heading"><div><div class="eyebrow">DEEP WORK, ONE STEP AT A TIME</div><h2>Focus zone</h2></div><span class="focus-badge">✦ FOCUS</span></div>
+          <p class="focus-intro">Take a breath. Pick one thing. Give it your attention.</p>
+          <div class="timer-wrap">
+            <div class="timer-ring" id="timerRing"><div class="timer-inner"><span class="timer-caption" id="timerMode">FOCUS TIME</span><strong id="timerDisplay">25:00</strong><span class="timer-hint" id="timerHint">You’ve got this.</span></div></div>
+          </div>
+          <div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="15">15 min</button><button class="preset" data-minutes="5">5 min break</button></div>
+          <div class="timer-actions"><button class="primary-button timer-start" id="timerStart">Start focus</button><button class="secondary-button" id="timerReset">↺ Reset</button></div>
+          <div class="focus-note"><span>✧</span> Put your phone away and enjoy the flow.</div>
+        </section>
+
+        <section class="panel schedule-panel" id="schedule">
+          <div class="panel-heading"><div><div class="eyebrow">MAKE ROOM FOR WHAT MATTERS</div><h2>Study plan</h2></div><span class="pill muted-pill">A sample day</span></div>
+          <div class="schedule-list">
+            <div class="schedule-item"><div class="schedule-time">09:00 <small>AM</small></div><div class="timeline"><span class="timeline-dot purple-dot"></span></div><div class="schedule-info"><strong>Morning review</strong><span>Revise yesterday's notes</span></div><span class="schedule-tag tag-purple">Review</span></div>
+            <div class="schedule-item"><div class="schedule-time">11:00 <small>AM</small></div><div class="timeline"><span class="timeline-dot blue-dot"></span></div><div class="schedule-info"><strong>Deep work session</strong><span>Work on your main assignment</span></div><span class="schedule-tag tag-blue">Focus</span></div>
+            <div class="schedule-item"><div class="schedule-time">01:00 <small>PM</small></div><div class="timeline"><span class="timeline-dot orange-dot"></span></div><div class="schedule-info"><strong>Recharge break</strong><span>Lunch, stretch and reset</span></div><span class="schedule-tag tag-orange">Break</span></div>
+            <div class="schedule-item"><div class="schedule-time">03:00 <small>PM</small></div><div class="timeline"><span class="timeline-dot green-dot"></span></div><div class="schedule-info"><strong>Practice & revise</strong><span>Test what you've learned</span></div><span class="schedule-tag tag-green">Practice</span></div>
+          </div>
+          <div class="schedule-tip"><span>✦</span><div><strong>Remember to take breaks</strong><small>Rest is part of the work, too.</small></div></div>
+        </section>
+
+        <section class="quote-panel">
+          <div class="quote-mark">“</div><blockquote>The secret of getting ahead is getting started.</blockquote><div class="quote-author"><span></span> MARK TWAIN</div><div class="quote-sparkle sparkle-one">✳</div><div class="quote-sparkle sparkle-two">✧</div>
+        </section>
+      </div>
+      <footer class="footer"><span>Made for your next big thing <span class="heart">♥</span></span><span>CampusFlow <b>·</b> Student productivity dashboard</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
